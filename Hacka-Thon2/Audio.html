@@ -1,0 +1,170 @@
+ <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Audio Blocks</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px #000;
+    }
+
+    .audio-section {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .subpart {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .subpart:hover {
+      transform: scale(1.02);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .subpart h2 {
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .audio-block {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .audio-block:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .audio-block img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    audio {
+      display: none;
+    }
+
+    .separator {
+      height: 8px;
+      width: 80%;
+      margin: 40px auto;
+      background: linear-gradient(to right, #ff6a00, #ee0979);
+      border-radius: 4px;
+      box-shadow: 0 0 10px #ee0979;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px #ee0979; }
+      50% { box-shadow: 0 0 20px #ff6a00; }
+      100% { box-shadow: 0 0 10px #ee0979; }
+    }
+  </style>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const audioBlocks = document.querySelectorAll(".audio-block");
+
+    audioBlocks.forEach(block => {
+      const img = block.querySelector("img");
+      const audio = block.querySelector("audio");
+
+      img.addEventListener("click", () => {
+        // Pause all other audios
+        document.querySelectorAll("audio").forEach(a => {
+          if (a !== audio) {
+            a.pause();
+            a.currentTime = 0;
+          }
+        });
+
+        // Toggle play/pause for clicked audio
+        if (audio.paused) {
+          audio.play().catch(error => {
+            console.error("Audio playback failed:", error);
+            alert("Could not play the audio. Try clicking again.");
+          });
+        } else {
+          audio.pause();
+        }
+      });
+    });
+  });
+</script>
+</head>
+<body>
+
+  <h1>🎶 Tap an Image to Play Music</h1>
+  <div class="audio-section">
+
+    <div class="subpart">
+      <h2><b>Brain-Waves</b></h2>
+      <div class="audio-grid">
+        <div class="audio-block">
+          <img src="./IMAGEs/Alpha.jpg" />
+          <audio id="audio1" src="./BrainWaves/Binaural Beats Meditation_ 8Hz Alpha Waves, Flow State, STRESS RELIEVER, Positive Thinking.mp3" preload="auto" ></audio>
+        </div>
+        <div class="audio-block">
+          <img src="./IMAGEs/Beta.jpg" />
+          <audio id="audio2" src="./BrainWaves/5 BINAURAL BEATS SERIES  BETA WAVES  SUPERINTELLIGENCE.mp3" preload="auto"></audio>
+        </div>
+        <div class="audio-block">
+          <img src="./IMAGEs/BeainW.jpg" />
+          <audio id="audio3" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" preload="auto"></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="subpart">
+      <h2><b>Melody-Musics</b></h2>
+      <div class="audio-grid">
+        <div class="audio-block">
+          <img src="./IMAGEs/M1.jpg"  />
+          <audio id="audio" src="./BrainWaves/Chennai express  sad theme.mp3" preload="auto"></audio>
+        </div>
+        <div class="audio-block">
+          <img src="./IMAGEs/M3.jpg"  />
+          <audio id="audio" src="./BrainWaves/Zara Sa (Piano Lori)  #shortsfeed #youtubeshorts #piano #music.mp3" preload="auto"></audio>
+        </div>
+        <div class="audio-block">
+          <img src="./IMAGEs/M2.jpg" />
+          <audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"></audio>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
